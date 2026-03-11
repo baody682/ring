@@ -11,10 +11,7 @@ interface MockDevice {
 }
 
 const MOCK_DEVICES: MockDevice[] = [
-  { id: "vita-ring-001", name: "VitaRing Pro", rssi: -42, type: "ring" },
-  { id: "vita-ring-002", name: "VitaRing Lite", rssi: -58, type: "ring" },
-  { id: "watch-003", name: "Unknown Wearable", rssi: -71, type: "watch" },
-  { id: "dev-004", name: "BLE Sensor", rssi: -83, type: "unknown" },
+  { id: "vita-ring-001", name: "VitaRing", rssi: -42, type: "ring" },
 ];
 
 export default function Pairing() {

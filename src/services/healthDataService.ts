@@ -13,6 +13,7 @@ export async function saveReading(reading: HealthReading) {
     heart_rate: reading.heartRate,
     spo2: reading.spo2,
     temperature: reading.temperature,
+    hemoglobin: reading.hemoglobin,
     recorded_at: reading.timestamp.toISOString(),
   });
 }
@@ -33,6 +34,7 @@ export async function fetchHistory(hours: number = 24): Promise<HealthReading[]>
     heartRate: Number(r.heart_rate),
     spo2: Number(r.spo2),
     temperature: Number(r.temperature),
+    hemoglobin: Number(r.hemoglobin),
     timestamp: new Date(r.recorded_at),
   }));
 }
@@ -43,6 +45,7 @@ export type WeeklyStats = {
   avgHeartRate: number | null;
   avgSpo2: number | null;
   avgTemperature: number | null;
+  avgHemoglobin: number | null;
 };
 
 export async function fetchWeeklyStats(days: number = 7): Promise<WeeklyStats | null> {
@@ -61,20 +64,22 @@ export async function fetchWeeklyStats(days: number = 7): Promise<WeeklyStats | 
     .order("recorded_at", { ascending: true })
     .limit(500);
 
-  if (error) return { days, readingsCount: 0, avgHeartRate: null, avgSpo2: null, avgTemperature: null };
+  if (error) return { days, readingsCount: 0, avgHeartRate: null, avgSpo2: null, avgTemperature: null, avgHemoglobin: null };
 
   const rows = ((data as unknown) as any[]) ?? [];
   const readingsCount = typeof count === "number" ? count : rows.length;
-  if (rows.length === 0) return { days, readingsCount, avgHeartRate: null, avgSpo2: null, avgTemperature: null };
+  if (rows.length === 0) return { days, readingsCount, avgHeartRate: null, avgSpo2: null, avgTemperature: null, avgHemoglobin: null };
 
   let hrSum = 0;
   let spo2Sum = 0;
   let tempSum = 0;
+  let hbSum = 0;
 
   for (const r of rows) {
     hrSum += Number(r.heart_rate);
     spo2Sum += Number(r.spo2);
     tempSum += Number(r.temperature);
+    hbSum += Number(r.hemoglobin || 0);
   }
 
   const denom = rows.length || 1;
@@ -84,9 +89,6 @@ export async function fetchWeeklyStats(days: number = 7): Promise<WeeklyStats | 
     avgHeartRate: hrSum / denom,
     avgSpo2: spo2Sum / denom,
     avgTemperature: tempSum / denom,
+    avgHemoglobin: hbSum / denom,
   };
 }
-
-
-
-

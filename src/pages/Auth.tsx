@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { Activity, Mail, Lock, ArrowRight, Loader2, ArrowLeft } from "lucide-react";
+import { Mail, Lock, ArrowRight, Loader2, ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 
@@ -25,7 +25,7 @@ export default function Auth() {
       } else if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        toast.success("مرحباً بعودتك!");
+        toast.success("welcome back!");
       } else {
         const { error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
@@ -39,50 +39,58 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4">
+    <div
+      className="min-h-screen flex flex-col items-center justify-center px-4 bg-cover bg-center bg-no-repeat relative"
+      style={{ backgroundImage: `url('/images/5.jpeg')` }}
+    >
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-sm space-y-8"
+        className="relative w-full max-w-sm space-y-8"
       >
-        {/* Logo */}
         <div className="flex flex-col items-center gap-3">
-          <div className="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center">
-            <Activity className="w-8 h-8 text-primary-foreground" />
+          <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-xl border-2 border-white/20">
+            <img 
+              src="/images/WhatsApp Image 2026-03-10 at 1.58.23 AM (1).jpeg" 
+              alt="VitaRing Logo" 
+              className="w-full h-full object-cover"
+            />
           </div>
-          <h1 className="text-2xl font-bold text-foreground">VitaRing</h1>
-          <p className="text-sm text-muted-foreground">Smart Health Ring Companion</p>
+          <h1 className="text-3xl font-bold text-white drop-shadow-md">VitaRing</h1>
+          <p className="text-sm text-white/80 font-medium italic">Smart Health Ring Companion</p>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="glass-card p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-foreground text-center">
-            {mode === "login" ? "تسجيل الدخول" : mode === "signup" ? "إنشاء حساب" : "نسيت كلمة المرور"}
+        <form onSubmit={handleSubmit} className="glass-card p-6 space-y-4 backdrop-blur-md bg-white/10 border-white/20">
+          <h2 className="text-lg font-semibold text-white text-center">
+            {mode === "login" ? "Login" : mode === "signup" ? "Make an account" : "Forgot the password"}
           </h2>
 
           <div className="space-y-3">
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" />
               <input
                 type="email"
-                placeholder="البريد الإلكتروني"
+                placeholder="Email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-muted border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
             </div>
             {mode !== "forgot" && (
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60" />
                 <input
                   type="password"
-                  placeholder="كلمة المرور"
+                  placeholder="Password"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   required
                   minLength={6}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-muted border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
             )}
@@ -93,9 +101,8 @@ export default function Auth() {
               <button
                 type="button"
                 onClick={() => setMode("forgot")}
-                className="text-xs text-primary hover:underline"
               >
-                نسيت كلمة المرور؟
+                Forget the password?
               </button>
             </div>
           )}
@@ -103,27 +110,27 @@ export default function Auth() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl gradient-primary text-primary-foreground font-medium text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="w-full py-3 rounded-xl gradient-primary text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-50 shadow-lg"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
-            {mode === "login" ? "تسجيل الدخول" : mode === "signup" ? "إنشاء حساب" : "إرسال رابط التعيين"}
+            {mode === "login" ? "LOG IN" : mode === "signup" ? "SIGN UP" : "Send Link"}
           </button>
 
           {mode === "forgot" ? (
-            <p className="text-center text-xs text-muted-foreground">
-              <button type="button" onClick={() => setMode("login")} className="text-primary hover:underline inline-flex items-center gap-1">
-                <ArrowLeft className="w-3 h-3" /> العودة لتسجيل الدخول
+            <p className="text-center text-xs text-white/80">
+              <button type="button" onClick={() => setMode("login")} className="text-white hover:underline inline-flex items-center gap-1 font-semibold">
+                <ArrowLeft className="w-3 h-3" /> Back to login
               </button>
             </p>
           ) : (
-            <p className="text-center text-xs text-muted-foreground">
-              {mode === "login" ? "ليس لديك حساب؟" : "لديك حساب بالفعل؟"}{" "}
+            <p className="text-center text-xs text-white/80">
+              {mode === "login" ? "Don't have an account?" : "Already have an account?"}{" "}
               <button
                 type="button"
                 onClick={() => setMode(mode === "login" ? "signup" : "login")}
-                className="text-primary hover:underline"
+                className="text-white font-bold hover:underline"
               >
-                {mode === "login" ? "إنشاء حساب" : "تسجيل الدخول"}
+                {mode === "login" ? "Create an account" : "Log in"}
               </button>
             </p>
           )}

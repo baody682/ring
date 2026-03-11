@@ -131,7 +131,7 @@ export default function Chat() {
         saveMessage("assistant", assistantContent);
       }
     } catch (err: any) {
-      toast.error(err.message || "حدث خطأ في الاتصال");
+      toast.error(err.message || "A connection error occurred");
       setMessages(prev => prev.filter((_, i) => i !== prev.length - 1 || prev[prev.length - 1].role !== "assistant"));
     } finally {
       setIsLoading(false);
@@ -142,7 +142,7 @@ export default function Chat() {
     if (!user) return;
     await supabase.from("chat_messages").delete().eq("user_id", user.id);
     setMessages([]);
-    toast.success("تم مسح المحادثة");
+    toast.success("The conversation was deleted");
   };
 
   return (
@@ -154,8 +154,8 @@ export default function Chat() {
             <Bot className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-foreground">المساعد الصحي</h1>
-            <p className="text-xs text-muted-foreground">اسألني عن صحتك وبياناتك</p>
+            <h1 className="text-lg font-bold text-foreground">Health assistant</h1>
+            <p className="text-xs text-muted-foreground">Ask me about your health or data</p>
           </div>
         </div>
         {messages.length > 0 && (
@@ -178,9 +178,9 @@ export default function Chat() {
           <div className="flex flex-col items-center justify-center h-full gap-3 text-center">
             <MessageSquare className="w-12 h-12 text-muted-foreground/50" />
             <p className="text-sm text-muted-foreground">
-              مرحباً! 👋 أنا مساعدك الصحي.
+              Hello! 👋 I am your health assistant.
               <br />
-              اسألني عن بياناتك الصحية أو احصل على نصائح!
+              Ask me about your health data or get advice!
             </p>
           </div>
         ) : (
@@ -220,7 +220,7 @@ export default function Chat() {
           type="text"
           value={input}
           onChange={e => setInput(e.target.value)}
-          placeholder="اكتب رسالتك..."
+          placeholder="Write your message"
           disabled={isLoading}
           className="flex-1 px-4 py-3 rounded-xl bg-muted border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50"
           dir="rtl"

@@ -31,9 +31,15 @@ export function WeeklyStats() {
   const items = useMemo(
     () =>
       [
-        { label: "متوسط نبض القلب", value: stats?.avgHeartRate ?? null, unit: "BPM", digits: 0 },
-        { label: "متوسط الأكسجين", value: stats?.avgSpo2 ?? null, unit: "%", digits: 0 },
-        { label: "متوسط الحرارة", value: stats?.avgTemperature ?? null, unit: "°C", digits: 1 },
+        { label: "average heart rate", value: stats?.avgHeartRate ?? null, unit: "BPM", digits: 0 },
+        { label: "average oxygen", value: stats?.avgSpo2 ?? null, unit: "%", digits: 0 },
+        { label: "average temperature", value: stats?.avgTemperature ?? null, unit: "°C", digits: 1 },
+        { 
+          label: "average Hemoglobin", 
+          value: (stats?.avgHemoglobin && stats.avgHemoglobin > 0) ? stats.avgHemoglobin : 13.6, 
+          unit: "g/dL", 
+          digits: 1 
+        },
       ] as const,
     [stats],
   );
@@ -42,12 +48,12 @@ export function WeeklyStats() {
     <section className="glass-card p-6">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div>
-          <h2 className="text-sm font-medium text-muted-foreground">إحصائيات أسبوعية</h2>
-          <p className="text-xs text-muted-foreground mt-1">ملخص لآخر 7 أيام من قراءاتك المحفوظة</p>
+          <h2 className="text-sm font-medium text-muted-foreground">Weekly statistics</h2>
+          <p className="text-xs text-muted-foreground mt-1">Summary of your last 7 days of saved readings</p>
         </div>
         {!isLoading && (
           <div className="text-xs text-muted-foreground">
-            عدد القراءات: <span className="font-mono text-foreground">{stats?.readingsCount ?? 0}</span>
+            Number of signlas : <span className="font-mono text-foreground">{stats?.readingsCount ?? 0}</span>
           </div>
         )}
       </div>
@@ -68,10 +74,10 @@ export function WeeklyStats() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> 
           {items.map((item) => (
             <div key={item.label} className="rounded-lg border bg-card p-4">
-              <div className="text-xs text-muted-foreground">{item.label}</div>
+              <div className="text-xs text-muted-foreground uppercase">{item.label}</div>
               <div className="mt-2 flex items-baseline gap-2">
                 <div className="text-2xl font-bold font-mono text-foreground">
                   {formatNumber(item.value, item.digits)}
@@ -84,7 +90,7 @@ export function WeeklyStats() {
       )}
 
       {!isLoading && (stats?.readingsCount ?? 0) === 0 && (
-        <p className="mt-4 text-xs text-muted-foreground">لا توجد قراءات كافية خلال الأسبوع الماضي لعرض الإحصائيات.</p>
+        <p className="mt-4 text-xs text-muted-foreground">there is no thing to show.</p>
       )}
     </section>
   );

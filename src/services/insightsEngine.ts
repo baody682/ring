@@ -45,20 +45,6 @@ export function calculateInsights(readings: HealthReading[]): HealthInsight[] {
       icon: "💧",
       description: hydrationScore > 70 ? "Well hydrated" : "Increase water intake",
     },
-    {
-      label: "Energy Level",
-      value: Math.round(fatigueScore),
-      status: fatigueScore > 70 ? "good" : fatigueScore > 40 ? "moderate" : "poor",
-      icon: "⚡",
-      description: fatigueScore > 70 ? "Energy levels are high" : "Rest recommended",
-    },
-    {
-      label: "Stress Index",
-      value: Math.round(stressScore),
-      status: stressScore > 70 ? "good" : stressScore > 40 ? "moderate" : "poor",
-      icon: "🧘",
-      description: stressScore > 70 ? "Relaxed state detected" : "Try breathing exercises",
-    },
   ];
 }
 
@@ -66,7 +52,5 @@ function getDefaultInsights(): HealthInsight[] {
   return [
     { label: "Iron Status", value: 78, status: "good", icon: "🩸", description: "Awaiting data..." },
     { label: "Hydration", value: 82, status: "good", icon: "💧", description: "Awaiting data..." },
-    { label: "Energy Level", value: 70, status: "moderate", icon: "⚡", description: "Awaiting data..." },
-    { label: "Stress Index", value: 65, status: "moderate", icon: "🧘", description: "Awaiting data..." },
   ];
 }

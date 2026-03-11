@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 
 const navItems = [
   { to: "/", icon: Activity, label: "Dashboard" },
-  { to: "/chat", icon: Bot, label: "Chat" },
+  { to: "/Pairing", icon: Bluetooth, label: "Pairing" },
   { to: "/insights", icon: Brain, label: "Insights" },
   { to: "/history", icon: Clock, label: "History" },
+  { to: "/chat", icon: Bot, label: "chat" },
   { to: "/settings", icon: Settings, label: "Settings" },
 ];
 

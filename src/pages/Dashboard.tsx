@@ -1,4 +1,4 @@
-import { Heart, Droplets, Thermometer } from "lucide-react";
+import { Heart, Droplets, Thermometer, Box } from "lucide-react";
 import { useHealthStream } from "@/hooks/useHealthStream";
 import { CircularGauge } from "@/components/health/CircularGauge";
 import { VitalCard } from "@/components/health/VitalCard";
@@ -6,6 +6,7 @@ import { HealthScore } from "@/components/health/HealthScore";
 import { LiveChart } from "@/components/health/LiveChart";
 import { AlertBanner } from "@/components/health/AlertBanner";
 import { WeeklyStats } from "@/components/health/WeeklyStats";
+import { RingModel } from "@/components/health/RingModel";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
@@ -13,26 +14,38 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      {/* Alerts */}
+      {/* 1. Alerts Section */}
       {alerts.length > 0 && <AlertBanner alerts={alerts} onDismiss={dismissAlert} />}
 
-      {/* Health Score */}
-      <HealthScore reading={currentReading} />
+      {/* 2. Health Score - Full Width */}
+      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+        <HealthScore reading={currentReading} />
+      </motion.div>
 
-      {/* Live Gauges */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-card p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-medium text-muted-foreground">Real-Time Vitals</h2>
+      {/* 3. Live Gauges Section */}
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }} 
+        animate={{ opacity: 1, y: 0 }} 
+        className="glass-card p-6"
+      >
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <h2 className="text-sm font-medium text-muted-foreground tracking-tight uppercase">Real-Time Vitals</h2>
+          </div>
           <button
             onClick={toggleStream}
-            className={`text-xs font-medium px-3 py-1 rounded-full transition-colors ${
-              isStreaming ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"
+            className={`text-[10px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-full transition-all border ${
+              isStreaming 
+                ? "bg-primary/10 text-primary border-primary/20" 
+                : "bg-muted text-muted-foreground border-transparent"
             }`}
           >
-            {isStreaming ? "● Live" : "○ Paused"}
+            {isStreaming ? "● Connection Live" : "○ Connection Paused"}
           </button>
         </div>
-        <div className="flex justify-around flex-wrap gap-6">
+
+        <div className="flex justify-around flex-wrap gap-8">
           <CircularGauge
             value={currentReading.heartRate}
             min={40}
@@ -41,6 +54,15 @@ export default function Dashboard() {
             unit="BPM"
             colorClass="gradient-heart"
             glowClass="glow-heart"
+          />
+          <CircularGauge
+            value={currentReading.hemoglobin}
+            min={5}
+            max={20}
+            label="Hemoglobin"
+            unit="g/dL"
+            colorClass="gradient-heart"
+            glowClass="glow-temp"
           />
           <CircularGauge
             value={currentReading.spo2}
@@ -63,40 +85,22 @@ export default function Dashboard() {
         </div>
       </motion.div>
 
-      {/* Vital Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <VitalCard
-          title="Heart Rate"
-          value={currentReading.heartRate}
-          unit="BPM"
-          icon={<Heart className="w-4 h-4 text-heart" />}
-          trend={currentReading.heartRate > 80 ? "up" : "stable"}
-        />
-        <VitalCard
-          title="SpO2"
-          value={currentReading.spo2}
-          unit="%"
-          icon={<Droplets className="w-4 h-4 text-spo2" />}
-          trend="stable"
-        />
-        <VitalCard
-          title="Temperature"
-          value={currentReading.temperature}
-          unit="°C"
-          icon={<Thermometer className="w-4 h-4 text-temp" />}
-          trend={currentReading.temperature > 37.0 ? "up" : "stable"}
-        />
-      </div>
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }} 
+        animate={{ opacity: 1, scale: 1 }}
+        className="w-full"
+      >
+        <RingModel />
+      </motion.div>
 
-      {/* Weekly Stats */}
       <WeeklyStats />
 
-      {/* Live Charts */}
       {liveReadings.length > 2 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <LiveChart data={liveReadings} metric="heartRate" color="hsl(0, 80%, 60%)" label="Heart Rate" />
           <LiveChart data={liveReadings} metric="spo2" color="hsl(200, 85%, 55%)" label="SpO2" />
           <LiveChart data={liveReadings} metric="temperature" color="hsl(38, 92%, 55%)" label="Temperature" />
+          <LiveChart data={liveReadings} metric="hemoglobin" color="hsl(350, 70%, 50%)" label="Hemoglobin" />
         </div>
       )}
     </div>

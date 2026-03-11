@@ -51,6 +51,7 @@ CREATE TABLE public.health_readings (
   heart_rate NUMERIC NOT NULL,
   spo2 NUMERIC NOT NULL,
   temperature NUMERIC NOT NULL,
+  hemoglobin FLOAT8,
   recorded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
